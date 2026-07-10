@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Minesweeper (Buscaminas) - Juego clásico con niveles de dificultad configurables">
+    <meta name="theme-color" content="#2c3e50">
+    <title>Minesweeper - Buscaminas Clásico</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💣</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <h1>💣 Minesweeper</h1>
+        
+        <div class="game-info">
+            <div class="timer" id="timer">Tiempo: 0s</div>
+            <div class="smiley" id="smiley" role="button" tabindex="0" aria-label="Reiniciar juego">😊</div>
+            <div class="mine-count" id="mine-count">Minas: 10</div>
+        </div>
+
+        <div class="difficulty-selector" id="difficulty-selector" role="group" aria-label="Seleccionar dificultad">
+            <!-- Difficulty buttons will be inserted by JavaScript -->
+        </div>
+
+        <div id="game-board" role="grid" aria-label="Tablero de buscaminas"></div>
+
+        <div class="footer">
+            <p>Click izquierdo: Descubrir | Click derecho: Bandera | Teclas: Enter/Espacio=Descubrir, F=Bandera, Flechas=Navegar</p>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="game-over-message" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
+        <h2 id="game-over-title">💥 ¡Juego Terminado!</h2>
+        <p>Has hecho clic en una mina.</p>
+        <button id="restart-game-over" type="button">Jugar de nuevo</button>
+    </div>
+
+    <!-- Win Modal -->
+    <div id="win-message" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+        <h2 id="win-title">🎉 ¡Victoria!</h2>
+        <p>¡Has encontrado todas las minas!</p>
+        <p>Tiempo: <span id="final-time">0</span>s</p>
+        <button id="restart-win" type="button">Jugar de nuevo</button>
+    </div>
+
+    <script src="game.js" type="module"></script>
+</body>
+</html>
