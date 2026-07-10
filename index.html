@@ -3,48 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Minesweeper (Buscaminas) - Juego clásico con niveles de dificultad configurables">
-    <meta name="theme-color" content="#2c3e50">
-    <title>Minesweeper - Buscaminas Clásico</title>
+    <meta name="description" content="Minesweeper (Buscaminas) - Juego clásico moderno con HTML, CSS y JavaScript">
+    <meta name="theme-color" content="#3498db">
+    <title>Buscaminas - Minesweeper Game</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💣</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💣</text></svg>">
 </head>
 <body>
     <div class="container">
-        <h1>💣 Minesweeper</h1>
-        
-        <div class="game-info">
-            <div class="timer" id="timer">Tiempo: 0s</div>
-            <div class="smiley" id="smiley" role="button" tabindex="0" aria-label="Reiniciar juego">😊</div>
-            <div class="mine-count" id="mine-count">Minas: 10</div>
+        <header>
+            <h1>💣 Buscaminas</h1>
+        </header>
+
+        <div class="game-info" role="region" aria-label="Información del juego">
+            <div class="timer" aria-live="polite" aria-label="Tiempo transcurrido">
+                <span class="timer-label">⏱️</span>
+                <span class="timer-value" id="timer">0</span>
+            </div>
+            <button 
+                class="smiley" 
+                id="smiley" 
+                aria-label="Nuevo juego"
+                role="button"
+                tabindex="0"
+            >
+                😊
+            </button>
+            <div class="mine-count" aria-live="polite" aria-label="Minas restantes">
+                <span class="mine-label">🚩</span>
+                <span class="mine-value" id="mine-count">0</span>
+            </div>
         </div>
 
-        <div class="difficulty-selector" id="difficulty-selector" role="group" aria-label="Seleccionar dificultad">
-            <!-- Difficulty buttons will be inserted by JavaScript -->
+        <div class="difficulty-selector" role="group" aria-label="Seleccionar dificultad">
+            <!-- Buttons inserted by JS -->
         </div>
 
-        <div id="game-board" role="grid" aria-label="Tablero de buscaminas"></div>
+        <div id="game-board" role="grid" aria-label="Tablero de juego"></div>
 
-        <div class="footer">
-            <p>Click izquierdo: Descubrir | Click derecho: Bandera | Teclas: Enter/Espacio=Descubrir, F=Bandera, Flechas=Navegar</p>
+        <!-- Game Over Modal -->
+        <div class="modal hidden" id="game-over-modal" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
+            <h2 id="game-over-title">💥 ¡Juego Terminado!</h2>
+            <p>Has explotado una mina. ¡Inténtalo de nuevo!</p>
+            <p class="final-time" id="final-time-lose"></p>
+            <button id="restart-game-over">Jugar de nuevo</button>
         </div>
+
+        <!-- Win Modal -->
+        <div class="modal hidden" id="win-modal" role="dialog" aria-modal="true" aria-labelledby="win-title">
+            <h2 id="win-title">🎉 ¡Victoria!</h2>
+            <p>Has encontrado todas las minas. ¡Felicidades!</p>
+            <p class="final-time" id="final-time-win"></p>
+            <button id="restart-win">Jugar otra vez</button>
+        </div>
+
+        <footer class="footer">
+            <p>💡 <strong>Controles:</strong> Click izquierdo = Revelar | Click derecho = Bandera | Teclas de flecha = Navegar | Enter/Espacio = Revelar | F = Bandera</p>
+            <p>🎮 Clásico juego Buscaminas (Minesweeper) — Hecho con HTML, CSS y JavaScript moderno</p>
+        </footer>
     </div>
 
-    <!-- Game Over Modal -->
-    <div id="game-over-message" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
-        <h2 id="game-over-title">💥 ¡Juego Terminado!</h2>
-        <p>Has hecho clic en una mina.</p>
-        <button id="restart-game-over" type="button">Jugar de nuevo</button>
-    </div>
-
-    <!-- Win Modal -->
-    <div id="win-message" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
-        <h2 id="win-title">🎉 ¡Victoria!</h2>
-        <p>¡Has encontrado todas las minas!</p>
-        <p>Tiempo: <span id="final-time">0</span>s</p>
-        <button id="restart-win" type="button">Jugar de nuevo</button>
-    </div>
-
-    <script src="game.js" type="module"></script>
+    <script type="module" src="game.js"></script>
 </body>
 </html>

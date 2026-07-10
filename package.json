@@ -1,0 +1,33 @@
+{
+  "name": "minesweeper-game",
+  "version": "1.0.0",
+  "description": "Minesweeper (Buscaminas) - Classic game with modern HTML, CSS, and JavaScript",
+  "main": "game.js",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve . -p 3000",
+    "build": "echo 'Static site - no build step required'",
+    "preview": "npx serve . -p 4173",
+    "lint": "npx eslint game.js --ext .js",
+    "format": "npx prettier --write \"*.{js,css,html,json,md}\""
+  },
+  "keywords": [
+    "minesweeper",
+    "buscaminas",
+    "game",
+    "html",
+    "css",
+    "javascript",
+    "vercel"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.0",
+    "eslint": "^8.56.0",
+    "prettier": "^3.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

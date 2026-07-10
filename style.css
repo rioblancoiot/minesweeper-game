@@ -1,168 +1,282 @@
-/* 
- * Minesweeper - Modern CSS Styling
+/**
+ * Minesweeper (Buscaminas) - Modern CSS Styles
  * Clean, responsive, accessible design with smooth animations
  */
 
-/* CSS Custom Properties */
+/* ============================================================================
+   CSS CUSTOM PROPERTIES (Variables)
+   ============================================================================ */
+
 :root {
-    --primary-color: #2c3e50;
-    --secondary-color: #3498db;
-    --accent-color: #e74c3c;
-    --success-color: #2ecc71;
-    --warning-color: #f39c12;
-    --bg-color: #ecf0f1;
-    --board-bg: #bdc3c7;
-    --cell-hidden: #ecf0f1;
-    --cell-revealed: #bdc3c7;
-    --cell-flagged: #e74c3c;
-    --cell-mine: #c0392b;
-    --text-primary: #2c3e50;
-    --text-secondary: #7f8c8d;
-    --shadow-sm: 0 2px 5px rgba(0,0,0,0.1);
-    --shadow-md: 0 4px 12px rgba(0,0,0,0.15);
-    --shadow-lg: 0 10px 30px rgba(0,0,0,0.2);
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 20px;
-    --transition-fast: 0.15s ease;
-    --transition-normal: 0.25s ease;
-    --transition-slow: 0.4s ease;
+    /* Colors */
+    --color-primary: #2c3e50;
+    --color-secondary: #3498db;
+    --color-accent: #e74c3c;
+    --color-success: #2ecc71;
+    --color-warning: #f39c12;
+    --color-info: #9b59b6;
+    
+    --color-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --color-surface: rgba(255, 255, 255, 0.95);
+    --color-surface-alt: #ecf0f1;
+    --color-board-bg: #bdc3c7;
+    --color-cell-hidden: #ecf0f1;
+    --color-cell-revealed: #bdc3c7;
+    --color-cell-flagged: #e74c3c;
+    --color-cell-mine: #c0392b;
+    --color-border: rgba(0, 0, 0, 0.1);
+    
+    --color-text-primary: #2c3e50;
+    --color-text-secondary: #7f8c8d;
+    --color-text-white: #ffffff;
+    
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    
+    /* Border Radius */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.16);
+    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.2);
+    --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.08);
+    
+    /* Transitions */
+    --transition-fast: 0.1s ease;
+    --transition-normal: 0.2s ease;
+    --transition-slow: 0.3s ease;
+    --transition-bounce: 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    /* Cell Size (responsive) */
     --cell-size: 40px;
+    --cell-font-size: 1.4rem;
+    
+    /* Game Dimensions */
+    --max-board-width: 100%;
+    --container-max-width: 1200px;
 }
 
-/* Reset & Base */
-* {
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        --color-surface: rgba(30, 30, 50, 0.95);
+        --color-surface-alt: #2a2a4a;
+        --color-board-bg: #1f1f3f;
+        --color-cell-hidden: #2a2a4a;
+        --color-cell-revealed: #1f1f3f;
+        --color-text-primary: #ecf0f1;
+        --color-text-secondary: #95a5a6;
+        --color-border: rgba(255, 255, 255, 0.1);
+        --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+        --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+        --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.6);
+        --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+}
+
+/* ============================================================================
+   RESET & BASE STYLES
+   ============================================================================ */
+
+*, *::before, *::after {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
-*::before,
-*::after {
-    box-sizing: border-box;
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    background: linear-gradient(135deg, #ecf0f1 0%, #bdc3c7 100%);
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--color-bg);
+    background-size: 400% 400%;
+    animation: gradientShift 20s ease infinite;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    padding: 40px 20px;
-    color: var(--text-primary);
+    padding: var(--spacing-lg);
+    color: var(--color-text-primary);
     line-height: 1.6;
 }
 
-/* Container */
+/* Gradient animation */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 2px;
+}
+
+/* ============================================================================
+   CONTAINER & LAYOUT
+   ============================================================================ */
+
 .container {
-    background: white;
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-lg);
-    padding: 30px;
-    max-width: 95vw;
     width: 100%;
-    max-width: 1200px;
+    max-width: var(--container-max-width);
+    background: var(--color-surface);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-xl);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--color-border);
+    text-align: center;
 }
 
 /* Header */
-h1 {
-    text-align: center;
-    color: var(--primary-color);
-    margin-bottom: 20px;
-    font-size: 2.5rem;
-    font-weight: 700;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+header {
+    margin-bottom: var(--spacing-lg);
 }
 
-/* Game Info Bar */
+h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    color: var(--color-primary);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    letter-spacing: -0.5px;
+}
+
+/* ============================================================================
+   GAME INFO BAR
+   ============================================================================ */
+
 .game-info {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 20px;
-    background: var(--primary-color);
-    border-radius: var(--radius-md);
-    margin-bottom: 20px;
-    color: white;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
     flex-wrap: wrap;
-    gap: 15px;
+    padding: var(--spacing-sm) 0;
 }
 
-.timer,
-.mine-count {
-    font-size: 1.4rem;
-    font-weight: 600;
-    font-family: 'Courier New', monospace;
+.timer, .mine-count {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    background: linear-gradient(135deg, var(--color-secondary), #2980b9);
+    color: var(--color-text-white);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: 1.2rem;
+    box-shadow: var(--shadow-md);
     min-width: 120px;
-    text-align: center;
+    justify-content: center;
+    transition: var(--transition-normal);
 }
 
-.smiley {
-    font-size: 2.5rem;
-    cursor: pointer;
-    transition: transform var(--transition-fast), filter var(--transition-fast);
-    user-select: none;
+.timer-label, .mine-label {
+    font-size: 1.3rem;
     line-height: 1;
-    padding: 5px 15px;
-    border-radius: var(--radius-sm);
-    background: rgba(255,255,255,0.1);
+}
+
+.timer-value, .mine-value {
+    font-variant-numeric: tabular-nums;
+    font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace;
+    min-width: 3ch;
+}
+
+/* Smiley Face Button */
+.smiley {
+    font-size: clamp(2rem, 4vw, 3rem);
+    cursor: pointer;
+    transition: var(--transition-bounce);
+    user-select: none;
+    background: none;
+    border: none;
+    padding: var(--spacing-xs);
+    border-radius: var(--radius-md);
+    line-height: 1;
 }
 
 .smiley:hover {
-    transform: scale(1.1) rotate(5deg);
-    filter: brightness(1.2);
+    transform: scale(1.15);
+    filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.5));
 }
 
 .smiley:active {
-    transform: scale(0.95);
+    transform: scale(0.9);
 }
 
-.smiley:focus {
-    outline: 3px solid var(--secondary-color);
+.smiley:focus-visible {
+    outline: 3px solid var(--color-secondary);
     outline-offset: 3px;
 }
 
 .smiley.dead {
-    transform: rotate(180deg);
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
 }
 
 .smiley.won {
-    animation: bounce 0.6s ease;
+    animation: bounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) both;
+}
+
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
 }
 
 @keyframes bounce {
-    0%, 100% { transform: scale(1); }
-    25% { transform: scale(1.2) rotate(-10deg); }
-    50% { transform: scale(1.1) rotate(10deg); }
-    75% { transform: scale(1.15) rotate(-5deg); }
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0) scale(1); }
+    40% { transform: translateY(-20px) scale(1.2); }
+    60% { transform: translateY(-10px) scale(1.1); }
 }
 
-/* Difficulty Selector */
+/* ============================================================================
+   DIFFICULTY SELECTOR
+   ============================================================================ */
+
 .difficulty-selector {
     display: flex;
     justify-content: center;
-    gap: 12px;
+    gap: var(--spacing-sm);
     flex-wrap: wrap;
-    margin: 20px 0;
-    padding: 10px;
+    margin-bottom: var(--spacing-lg);
+    padding: var(--spacing-sm) 0;
 }
 
 .difficulty-btn {
-    padding: 12px 24px;
-    background: linear-gradient(135deg, #95a5a6, #7f8c8d);
-    color: white;
-    border: none;
-    border-radius: var(--radius-lg);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-surface-alt);
+    color: var(--color-text-primary);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-full);
     cursor: pointer;
     font-weight: 600;
-    font-size: 0.95rem;
-    transition: all var(--transition-normal);
-    box-shadow: var(--shadow-sm);
+    font-size: 0.9rem;
+    transition: var(--transition-normal);
+    white-space: nowrap;
 }
 
 .difficulty-btn:hover {
-    background: linear-gradient(135deg, #7f8c8d, #6c7b7d);
+    background: var(--color-secondary);
+    color: var(--color-text-white);
+    border-color: var(--color-secondary);
     transform: translateY(-2px);
     box-shadow: var(--shadow-md);
 }
@@ -171,138 +285,104 @@ h1 {
     transform: translateY(0);
 }
 
-.difficulty-btn:focus {
-    outline: 3px solid var(--secondary-color);
-    outline-offset: 3px;
-}
-
 .difficulty-btn.active {
-    background: linear-gradient(135deg, var(--secondary-color), #2980b9);
-    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+    background: linear-gradient(135deg, var(--color-secondary), #2980b9);
+    color: var(--color-text-white);
+    border-color: var(--color-secondary);
+    box-shadow: var(--shadow-md);
 }
 
-/* Game Board */
+.difficulty-btn:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 2px;
+}
+
+/* ============================================================================
+   GAME BOARD
+   ============================================================================ */
+
 #game-board {
     display: grid;
-    grid-template-columns: repeat(9, var(--cell-size));
-    grid-template-rows: repeat(9, var(--cell-size));
     gap: 2px;
-    background: var(--board-bg);
-    border-radius: var(--radius-sm);
-    padding: 8px;
-    justify-content: center;
-    margin: 0 auto 20px;
-    box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
-    position: relative;
+    margin: var(--spacing-lg) auto;
+    width: fit-content;
+    max-width: 100%;
+    background: var(--color-board-bg);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-sm);
+    box-shadow: var(--shadow-inner);
+    overflow-x: auto;
+    touch-action: manipulation;
 }
 
 /* Cell Styles */
 .cell {
     width: var(--cell-size);
     height: var(--cell-size);
+    background: var(--color-cell-hidden);
     border: none;
-    border-radius: 4px;
-    background: var(--cell-hidden);
-    font-size: calc(var(--cell-size) * 0.5);
+    border-radius: var(--radius-sm);
+    font-size: var(--cell-font-size);
     font-weight: 700;
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all var(--transition-fast);
-    box-shadow: 
-        inset 0 1px 2px rgba(255,255,255,0.8),
-        inset 0 -1px 2px rgba(0,0,0,0.1),
-        0 1px 2px rgba(0,0,0,0.05);
+    transition: var(--transition-fast);
+    box-shadow: var(--shadow-sm);
     position: relative;
-    cursor: pointer;
+    overflow: hidden;
+    flex-shrink: 0;
 }
 
-.cell:focus {
-    outline: 2px solid var(--secondary-color);
-    outline-offset: -2px;
-    z-index: 10;
-}
-
-/* Hidden cell hover */
+/* Cell States */
 .cell:not(.revealed):not(.flagged):hover {
     background: #d5dbdb;
-    transform: translateY(-1px);
-    box-shadow: 
-        inset 0 1px 2px rgba(255,255,255,0.8),
-        inset 0 -1px 2px rgba(0,0,0,0.1),
-        0 3px 6px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
 }
 
 .cell:not(.revealed):not(.flagged):active {
     transform: translateY(0);
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.15);
+    box-shadow: var(--shadow-sm);
 }
 
-/* Revealed cell */
 .cell.revealed {
-    background: var(--cell-revealed);
+    background: var(--color-cell-revealed);
     cursor: default;
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
-    animation: reveal 0.15s ease-out;
+    box-shadow: var(--shadow-inner);
 }
 
-@keyframes reveal {
-    from { 
-        transform: scale(0.8); 
-        opacity: 0; 
-    }
-    to { 
-        transform: scale(1); 
-        opacity: 1; 
-    }
-}
-
-/* Flagged cell */
 .cell.flagged {
-    background: var(--cell-flagged);
-    color: white;
-    animation: flagPop 0.2s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    background: var(--color-cell-flagged);
+    color: var(--color-text-white);
+    animation: flagPop 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 
-@keyframes flagPop {
-    0% { transform: scale(0.5); }
-    50% { transform: scale(1.2); }
-    100% { transform: scale(1); }
-}
-
-/* Mine cell */
 .cell.mine {
-    background: var(--cell-mine);
-    color: white;
-    animation: minePulse 0.8s ease-in-out infinite;
+    background: var(--color-cell-mine);
+    color: var(--color-text-white);
 }
 
 .cell.mine.revealed {
-    animation: mineExplode 0.5s ease-out;
+    animation: pulse 0.6s ease-in-out 3;
 }
 
-@keyframes minePulse {
-    0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(231, 76, 60, 0.4); }
-    50% { transform: scale(1.08); box-shadow: 0 0 20px rgba(231, 76, 60, 0.6); }
-}
-
-@keyframes mineExplode {
-    0% { transform: scale(1); }
-    30% { transform: scale(1.3); }
-    60% { transform: scale(0.9); }
+@keyframes flagPop {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.3); }
     100% { transform: scale(1); }
 }
 
-/* Wrong flag */
-.cell.wrong-flag {
-    background: var(--warning-color) !important;
-    animation: shake 0.4s ease-in-out;
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
 }
 
-@keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-4px); }
-    75% { transform: translateX(4px); }
+/* Wrong flag indicator */
+.cell.wrong-flag {
+    background: var(--color-warning) !important;
+    animation: shake 0.5s ease;
 }
 
 /* Number colors */
@@ -315,24 +395,33 @@ h1 {
 .cell.number-7 { color: #2c3e50; }
 .cell.number-8 { color: #7f8c8d; }
 
-/* Modal Styles */
+/* Number classes for font-weight */
+.cell[class*="number-"] {
+    font-weight: 700;
+}
+
+/* ============================================================================
+   MODALS
+   ============================================================================ */
+
 .modal {
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%) scale(0.8);
-    background: linear-gradient(135deg, #2c3e50, #1a252f);
-    color: white;
-    padding: 40px 50px;
-    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
     text-align: center;
-    min-width: 320px;
+    min-width: 300px;
     max-width: 90vw;
     z-index: 1000;
     opacity: 0;
     visibility: hidden;
-    transition: all var(--transition-normal);
-    box-shadow: var(--shadow-lg);
+    transition: var(--transition-slow);
+    box-shadow: var(--shadow-xl);
+    border: 1px solid var(--color-border);
 }
 
 .modal:not(.hidden) {
@@ -341,125 +430,136 @@ h1 {
     transform: translate(-50%, -50%) scale(1);
 }
 
-.modal::before {
-    content: '';
+.modal-overlay {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0,0,0,0.6);
-    z-index: -1;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 999;
     opacity: 0;
-    transition: opacity var(--transition-normal);
+    visibility: hidden;
+    transition: var(--transition-normal);
 }
 
-.modal:not(.hidden)::before {
+.modal-overlay.visible {
     opacity: 1;
+    visibility: visible;
 }
 
 .modal h2 {
-    margin-bottom: 16px;
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    margin-bottom: var(--spacing-md);
+    color: var(--color-primary);
 }
 
 .modal p {
-    margin-bottom: 12px;
+    margin-bottom: var(--spacing-sm);
     font-size: 1.1rem;
-    opacity: 0.9;
+}
+
+.modal .final-time {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+    margin: var(--spacing-md) 0;
+    font-variant-numeric: tabular-nums;
 }
 
 .modal button {
-    margin-top: 24px;
-    padding: 14px 36px;
-    background: linear-gradient(135deg, var(--secondary-color), #2980b9);
-    color: white;
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-xl);
+    background: linear-gradient(135deg, var(--color-secondary), #2980b9);
+    color: var(--color-text-white);
     border: none;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-full);
     font-size: 1.1rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    transition: all var(--transition-fast);
-    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+    transition: var(--transition-normal);
+    box-shadow: var(--shadow-md);
 }
 
 .modal button:hover {
     background: linear-gradient(135deg, #2980b9, #1f6391);
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+    box-shadow: var(--shadow-lg);
 }
 
 .modal button:active {
     transform: translateY(0);
 }
 
-.modal button:focus {
-    outline: 3px solid white;
-    outline-offset: 3px;
-}
+/* ============================================================================
+   FOOTER
+   ============================================================================ */
 
-/* Footer */
 .footer {
-    text-align: center;
-    color: var(--text-secondary);
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
     font-size: 0.85rem;
-    padding-top: 15px;
-    border-top: 1px solid #ecf0f1;
+    line-height: 1.8;
 }
 
-/* Responsive Design */
+.footer p {
+    margin: var(--spacing-xs) 0;
+}
+
+.footer strong {
+    color: var(--color-text-primary);
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================ */
+
+/* Tablet */
 @media (max-width: 768px) {
-    .container {
-        padding: 20px 15px;
+    :root {
+        --cell-size: 36px;
+        --cell-font-size: 1.2rem;
     }
     
-    h1 {
-        font-size: 2rem;
+    .container {
+        padding: var(--spacing-lg);
+        border-radius: var(--radius-lg);
     }
     
     .game-info {
         flex-direction: column;
-        gap: 10px;
+        gap: var(--spacing-sm);
     }
     
-    .timer,
-    .mine-count {
-        font-size: 1.2rem;
-        min-width: auto;
-    }
-    
-    .smiley {
-        font-size: 2rem;
-    }
-    
-    :root {
-        --cell-size: 36px;
+    .timer, .mine-count {
+        width: 100%;
+        justify-content: center;
     }
     
     .difficulty-btn {
-        padding: 10px 16px;
-        font-size: 0.85rem;
-    }
-    
-    .modal {
-        padding: 30px 25px;
-        margin: 0 15px;
-    }
-    
-    .modal h2 {
-        font-size: 1.7rem;
+        font-size: 0.8rem;
+        padding: var(--spacing-xs) var(--spacing-sm);
     }
 }
 
+/* Mobile */
 @media (max-width: 480px) {
+    :root {
+        --cell-size: 32px;
+        --cell-font-size: 1.1rem;
+    }
+    
     body {
-        padding: 20px 10px;
+        padding: var(--spacing-md);
         align-items: flex-start;
     }
     
-    :root {
-        --cell-size: 32px;
+    .container {
+        padding: var(--spacing-md);
+        border-radius: var(--radius-md);
     }
     
     h1 {
@@ -467,60 +567,62 @@ h1 {
     }
     
     .game-info {
-        padding: 12px 15px;
+        gap: var(--spacing-xs);
     }
     
-    .timer,
-    .mine-count {
-        font-size: 1.1rem;
-    }
-    
-    .smiley {
-        font-size: 1.8rem;
-    }
-    
-    .difficulty-selector {
-        gap: 8px;
-    }
-    
-    .difficulty-btn {
-        padding: 8px 14px;
-        font-size: 0.8rem;
-    }
-    
-    .modal {
-        padding: 25px 20px;
-    }
-    
-    .modal button {
-        padding: 12px 28px;
+    .timer, .mine-count {
+        padding: var(--spacing-xs) var(--spacing-sm);
         font-size: 1rem;
     }
     
-    .footer {
+    .smiley {
+        font-size: 2rem;
+    }
+    
+    .difficulty-selector {
+        gap: var(--spacing-xs);
+    }
+    
+    .difficulty-btn {
         font-size: 0.75rem;
-        padding: 10px;
+        padding: 6px 12px;
+    }
+    
+    #game-board {
+        gap: 1px;
+        padding: var(--spacing-xs);
+    }
+    
+    .modal {
+        padding: var(--spacing-lg);
+        margin: var(--spacing-md);
+    }
+    
+    .footer {
+        font-size: 0.8rem;
     }
 }
 
-/* High Contrast Mode Support */
-@media (prefers-contrast: high) {
+/* Very small screens */
+@media (max-width: 320px) {
     :root {
-        --cell-hidden: #ffffff;
-        --cell-revealed: #e0e0e0;
-        --board-bg: #888888;
-    }
-    
-    .cell {
-        border: 2px solid #000;
-    }
-    
-    .cell.revealed {
-        border: 1px solid #000;
+        --cell-size: 28px;
+        --cell-font-size: 1rem;
     }
 }
 
-/* Reduced Motion */
+/* Large screens */
+@media (min-width: 1200px) {
+    :root {
+        --cell-size: 44px;
+        --cell-font-size: 1.5rem;
+    }
+}
+
+/* ============================================================================
+   REDUCED MOTION
+   ============================================================================ */
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -529,35 +631,72 @@ h1 {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
-}
-
-/* Print Styles */
-@media print {
-    .game-info,
-    .difficulty-selector,
-    .footer,
-    .smiley,
-    .modal {
-        display: none !important;
-    }
     
     body {
+        animation: none;
+        background-position: 0% 50%;
+    }
+}
+
+/* ============================================================================
+   HIGH CONTRAST MODE
+   ============================================================================ */
+
+@media (prefers-contrast: high) {
+    :root {
+        --color-border: currentColor;
+        --shadow-sm: none;
+        --shadow-md: none;
+        --shadow-lg: none;
+        --shadow-xl: none;
+        --shadow-inner: none;
+    }
+    
+    .cell {
+        border: 2px solid currentColor;
+    }
+    
+    .difficulty-btn {
+        border-width: 3px;
+    }
+    
+    .modal {
+        border-width: 3px;
+    }
+}
+
+/* ============================================================================
+   PRINT STYLES
+   ============================================================================ */
+
+@media print {
+    body {
         background: white;
-        padding: 0;
+        color: black;
     }
     
     .container {
         box-shadow: none;
-        max-width: 100%;
+        border: 1px solid #000;
+    }
+    
+    .game-info, .difficulty-selector, .footer, .smiley, .modal {
+        display: none;
     }
     
     #game-board {
         box-shadow: none;
-        border: 2px solid #000;
+        border: 1px solid #000;
     }
     
     .cell {
         border: 1px solid #000;
         box-shadow: none;
+        background: white !important;
+        color: black !important;
+    }
+    
+    .cell.revealed {
+        background: #f0f0f0 !important;
     }
 }
