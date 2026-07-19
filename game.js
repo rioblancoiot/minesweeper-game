@@ -202,7 +202,7 @@ class MinesweeperGame {
     this._updateCellDisplay(row, col);
 
     if (cell.type === CELL_TYPES.MINE) {
-      this._gameOver(false, row, col);
+      this._gameOver(row, col);
       return;
     }
 
@@ -226,11 +226,10 @@ class MinesweeperGame {
     if (cell.state === CELL_STATES.REVEALED) return;
 
     if (cell.state === CELL_STATES.HIDDEN) {
-      if (this._flaggedCount < this._config.mines) {
-        cell.state = CELL_STATES.FLAGGED;
-        this._flaggedCount++;
-        this._minesRemaining--;
-      }
+      // Allow flagging even if mine count exhausted (flag can be wrong)
+      cell.state = CELL_STATES.FLAGGED;
+      this._flaggedCount++;
+      this._minesRemaining--;
     } else if (cell.state === CELL_STATES.FLAGGED) {
       cell.state = CELL_STATES.HIDDEN;
       this._flaggedCount--;
@@ -239,10 +238,31 @@ class MinesweeperGame {
 
     this._updateMineCountDisplay();
     this._updateCellDisplay(row, col);
+    this._checkWinCondition();
   }
 
   _checkWinCondition() {
+    // Win condition 1: all non-mine cells revealed
     if (this._revealedCount === this._cellsToReveal) {
+      this._gameWon();
+      return;
+    }
+    // Win condition 2: all mines correctly flagged AND all non-mines revealed
+    // (i.e. every mine is flagged and every non-mine is revealed)
+    let allMinesFlagged = true;
+    let allNonMinesRevealed = true;
+    for (let row = 0; row < this._config.rows; row++) {
+      for (let col = 0; col < this._config.cols; col++) {
+        const cell = this._board[row][col];
+        if (cell.type === CELL_TYPES.MINE && cell.state !== CELL_STATES.FLAGGED) {
+          allMinesFlagged = false;
+        }
+        if (cell.type !== CELL_TYPES.MINE && cell.state !== CELL_STATES.REVEALED) {
+          allNonMinesRevealed = false;
+        }
+      }
+    }
+    if (allMinesFlagged && allNonMinesRevealed) {
       this._gameWon();
     }
   }
@@ -260,7 +280,7 @@ class MinesweeperGame {
     this._gameState = 'lost';
     this._stopTimer();
     this._updateSmiley('💀', CSS_CLASSES.SMILEY_DEAD);
-    this._revealAllMines();
+    this._revealAllMines(clickedRow, clickedCol);
     this._showWrongFlags();
     this._updateFinalTimeDisplay(clickedRow, clickedCol);
     this._showGameOverModal();
@@ -278,16 +298,22 @@ class MinesweeperGame {
     }
   }
 
-  _revealAllMines() {
+  _revealAllMines(clickedRow, clickedCol) {
     for (let row = 0; row < this._config.rows; row++) {
       for (let col = 0; col < this._config.cols; col++) {
         const cell = this._board[row][col];
         if (cell.type === CELL_TYPES.MINE) {
           if (cell.state === CELL_STATES.FLAGGED) {
-            // Correctly flagged - keep as flagged (already shown)
-          } else {
-            cell.state = CELL_STATES.REVEALED;
-            this._updateCellDisplay(row, col);
+            // Correctly flagged - keep as flagged
+            continue;
+          }
+          // Reveal the mine
+          cell.state = CELL_STATES.REVEALED;
+          this._updateCellDisplay(row, col);
+          // Highlight the mine that was clicked (the one that caused the loss)
+          if (row === clickedRow && col === clickedCol) {
+            const el = this._getCellElement(row, col);
+            if (el) el.classList.add('exploded');
           }
         }
       }
